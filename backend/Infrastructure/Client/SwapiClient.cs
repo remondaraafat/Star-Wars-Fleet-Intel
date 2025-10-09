@@ -4,8 +4,8 @@ using Domain.DTOs;
 using Domain.Exceptions;
 using Domain.Models;
 using global::Infrastructure.SwapiProvider;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,14 +28,14 @@ namespace Infrastructure.Client
 
         public SwapiClient(
                             HttpClient httpClient,
-                            IConfiguration config,
+                            IOptions<SwapiClientSettings> options,
                             ILogger<SwapiClient> logger,
                             IFakeSwapiProvider fakeProvider,
                             ICorrelationContextAccessor correlationAccessor)
         {
             _httpClient = httpClient;
             _logger = logger;
-            _useFakeData = config.GetValue<bool>("SwapiClient:UseFakeData");
+            _useFakeData = options.Value.UseFakeData;
             _fakeProvider = fakeProvider;
             _correlationAccessor = correlationAccessor;
         }
