@@ -71,12 +71,12 @@ namespace API
 
             if (app.Environment.IsDevelopment())
             {
-                //app.UseDeveloperExceptionPage();
+                app.UseDeveloperExceptionPage();
                 
             }
             else
             {
-               // app.UseMiddleware<API.Middleware.ExceptionHandlingMiddleware>();
+                app.UseMiddleware<API.Middleware.ExceptionHandlingMiddleware>();
 
             }
 
