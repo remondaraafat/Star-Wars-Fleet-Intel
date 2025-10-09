@@ -18,7 +18,7 @@ namespace Infrastructure.Client
 {
 
 
-    public class SwapiClient : ISwapiClient
+    public class SwapiClient :  IStarshipDataProvider
     {
         private readonly HttpClient _httpClient;
         private readonly ILogger<SwapiClient> _logger;

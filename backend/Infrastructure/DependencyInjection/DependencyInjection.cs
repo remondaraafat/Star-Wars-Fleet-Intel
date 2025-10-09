@@ -24,7 +24,7 @@ namespace Infrastructure.DependencyInjection
                 .Validate(s => s.TimeoutSeconds > 0, "TimeoutSeconds must be > 0");
 
             // Register HttpClient using the options
-            services.AddHttpClient<ISwapiClient, SwapiClient>((sp, client) =>
+            services.AddHttpClient<IStarshipDataProvider, SwapiClient>((sp, client) =>
             {
                 var settings = sp.GetRequiredService<IOptions<SwapiClientSettings>>().Value;
                 client.BaseAddress = new Uri(settings.BaseUrl);

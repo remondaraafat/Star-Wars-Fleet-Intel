@@ -19,7 +19,7 @@ namespace Application.Services
 {
     public class SwapiFacadeService : ISwapiFacadeService
     {
-        private readonly ISwapiClient _client;
+        private readonly IStarshipDataProvider _dataProvider;
         private readonly ILogger<SwapiFacadeService> _logger;
         private readonly IValidator<StarshipRequestDto> _validator;
         private readonly ICorrelationContextAccessor _correlationAccessor;
@@ -28,7 +28,7 @@ namespace Application.Services
 
         private readonly IEnumerable<Domain.Decorators.IStarshipDecorator> _decorators;
         public SwapiFacadeService(
-            ISwapiClient client,
+            IStarshipDataProvider dataProvider,
             ILogger<SwapiFacadeService> logger,
             IValidator<StarshipRequestDto> validator,
             ObjectPool<ValidationHandler> validationPool,
@@ -36,7 +36,7 @@ namespace Application.Services
             CurrencyConverter converter,
             IEnumerable<Domain.Decorators.IStarshipDecorator> decorators) 
         {
-            _client = client;
+            _dataProvider = dataProvider;
             _logger = logger;
             _validator = validator;
             _validationPool = validationPool;
@@ -63,7 +63,7 @@ namespace Application.Services
 
             try
             {
-                var starships = await _client.GetStarshipsAsync(endpoint, ct);
+                var starships = await _dataProvider.GetStarshipsAsync(endpoint, ct);
 
                 // Chain of Responsibility: Sanitization -> Validation
                 var sanitizer = new SanitizationHandler();
@@ -131,7 +131,7 @@ namespace Application.Services
 
             try
             {
-                var starship = await _client.GetStarshipByIdAsync(id, ct);
+                var starship = await _dataProvider.GetStarshipByIdAsync(id, ct);
                 // Chain of Responsibility: Sanitization -> Validation
                 var sanitizer = new SanitizationHandler();
                 var validatorHandler = _validationPool.Get();
@@ -150,7 +150,7 @@ namespace Application.Services
                 var pilotTasks = starship.Pilots.Select(url =>
                 {
                     if (int.TryParse(url.Split('/').LastOrDefault(s => !string.IsNullOrEmpty(s)), out var pilotId))
-                        return _client.GetPersonByIdAsync(pilotId, ct);
+                        return _dataProvider.GetPersonByIdAsync(pilotId, ct);
                     return Task.FromResult<Person?>(null);
                 });
                 var pilots = await Task.WhenAll(pilotTasks);
@@ -159,7 +159,7 @@ namespace Application.Services
                 var filmTasks = starship.Films.Select(url =>
                 {
                     if (int.TryParse(url.Split('/').LastOrDefault(s => !string.IsNullOrEmpty(s)), out var filmId))
-                        return _client.GetFilmByIdAsync(filmId, ct);
+                        return _dataProvider.GetFilmByIdAsync(filmId, ct);
                     return Task.FromResult<Film?>(null);
                 });
                 var films = await Task.WhenAll(filmTasks);
