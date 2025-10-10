@@ -20,12 +20,10 @@ namespace StarWars.Application
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
-            
-
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-            services.AddSingleton<ISwapiFacadeService, SwapiFacadeService>();
-            services.AddSingleton<IValidator<StarshipRequestDto>, PreFlightChecks>();
-            services.AddSingleton<IStarshipHandler, ValidationHandler>();
+            services.AddScoped<ISwapiFacadeService, SwapiFacadeService>();
+            services.AddScoped<IValidator<StarshipRequestDto>, PreFlightChecks>();
+            services.AddScoped<IStarshipHandler, ValidationHandler>();
             services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
             services.AddSingleton<ObjectPool<ValidationHandler>>(provider =>
             {
@@ -43,12 +41,6 @@ namespace StarWars.Application
             //decorator 
             services.AddTransient<Domain.Decorators.IStarshipDecorator, Domain.Decorators.ShieldBoostDecorator>();
             services.AddTransient<Domain.Decorators.IStarshipDecorator, Domain.Decorators.TargetingComputerDecorator>();
-
-
-
-
-
-
 
             return services;
         }
