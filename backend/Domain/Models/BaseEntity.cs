@@ -6,13 +6,21 @@ namespace StarWars.Models
 {
     public class BaseEntity:IBaseModel
     {
-        public int Id
+        private string _url;
+
+        public int Id { get; set; } 
+
+        public string Url
         {
-            get => int.TryParse(Url?.Split('/').LastOrDefault(s => !string.IsNullOrEmpty(s)), out var id) ? id : 0;//derive Id from Url in get only
-            set { }
+            get => _url;
+            set
+            {
+                _url = value;
+                Id = int.TryParse(value?.Split('/')
+                    .LastOrDefault(s => !string.IsNullOrEmpty(s)), out var id)
+                    ? id
+                    : 0;
+            }
         }
-        public string Url { get; set; }
-
-
     }
 }

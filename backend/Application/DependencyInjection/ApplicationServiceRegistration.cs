@@ -22,8 +22,8 @@ namespace StarWars.Application
         {
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
             services.AddScoped<ISwapiFacadeService, SwapiFacadeService>();
-            services.AddScoped<IValidator<StarshipRequestDto>, PreFlightChecks>();
-            services.AddScoped<IStarshipHandler, ValidationHandler>();
+            services.AddSingleton<IValidator<StarshipRequestDto>, PreFlightChecks>();
+            services.AddSingleton<IStarshipHandler, ValidationHandler>();
             services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
             services.AddSingleton<ObjectPool<ValidationHandler>>(provider =>
             {
